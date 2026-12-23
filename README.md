@@ -1,3 +1,5 @@
+[English](README_EN.md) | [Deutsch](README_DE.md) | 中文
+
 # MacBook Pro 3D · 计算机体系结构与操作系统实验室
 
 参考机型：MacBook Pro (14-inch, 2021) A2442，M1 Pro 8 核 CPU（6P+2E）、14 核 GPU、16 GB 统一内存、512 GB SSD。
@@ -10,7 +12,7 @@ React 18 + TypeScript + Three.js（@react-three/fiber / drei）+ zustand，Vite 
 ```bash
 npm ci
 npm run dev
-npm test           # 85 个单元测试（含 3 项资料一致性回归）
+npm test           # Vitest：85 个单元测试
 npm run build      # 产物在 dist/
 ```
 
@@ -62,3 +64,10 @@ npm run dev -- --host 127.0.0.1 --port 5191
 - 新指令：在 [src/sim/cpu/isa.ts](src/sim/cpu/isa.ts) 的 `Inst`、`encode`、`decode`、`disasm` 中添加，在 [src/sim/cpu/assembler.ts](src/sim/cpu/assembler.ts) 中添加语法，在 [src/sim/cpu/machine.ts](src/sim/cpu/machine.ts) 中添加执行语义，再往 `scripts/isa-cases.txt` 加用例并重新生成金标准。
 - 新场景：在 [src/sim/flows/scenarios.ts](src/sim/flows/scenarios.ts) 中添加一个 `Scenario`，调用模型生成 `FlowStep[]`。
 - 新部件：在 [src/data/parts.ts](src/data/parts.ts) 中登记，按 `shape` 在 [src/three/MacBook.tsx](src/three/MacBook.tsx) 中渲染。
+
+
+## 本次验证边界
+
+本次审计在 Linux 云环境中使用 **npm 路径**执行了 `npm ci`、`npm test`、`npm run typecheck` 和 `npm run build`：Vitest 3 个测试文件共 85 个测试全部通过，类型检查与 Vite 生产构建也通过。仓库同时包含 `package-lock.json` 和 `pnpm-lock.yaml`，本次没有验证 pnpm 路径；仓库没有 GitHub Actions，以上是本地/手动命令结果。
+
+`browser-smoke.mjs` 定义了 13 项 CDP/Chrome 检查，但当前 README 中记录的历史 12/12 与“本轮完整 13 项未跑完”仍然有效；没有实际生成新的 13/13 报告前，不把它写成已完成。应用是浏览器中的硬件/操作系统**模拟器**，不运行真实 macOS，也不代表真实硬件或完整浏览器/WebGL 验收。
